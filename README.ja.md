@@ -188,7 +188,7 @@ iosApp                   iOS アプリ（SwiftUI + XcodeGen）
 |----------|-----------|
 | 言語 | Kotlin 2.4 / Swift 5.9 |
 | UI | Jetpack Compose (Android) / SwiftUI (iOS) |
-| DI | Metro 1.4.2 (KMP 統一、コンパイル時グラフ) |
+| DI | Metro 1.6.1 (KMP 統一、コンパイル時グラフ) |
 | Navigation | Navigation Compose (Android) / NavigationStack (iOS) |
 | 非同期 | Kotlin Coroutines + Flow / SKIE AsyncSequence |
 | データ保存 | Preferences DataStore (KMP) |

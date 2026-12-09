@@ -1,47 +1,47 @@
 [versions]
 # Kotlin & Android
-kotlin = "2.4.10"
+kotlin = "2.4.21"
 agp = "8.13.2"
-composeBom = "2024.12.01"
+composeBom = "2026.06.01"
 composeMultiplatform = "1.11.1"
 
 # KMP
-skie = "0.10.14"
+skie = "0.10.16"
 
 # AndroidX
-androidxCoreKtx = "1.16.0"
-androidxActivity = "1.10.1"
-androidxLifecycle = "2.9.1"
+androidxCoreKtx = "1.18.0"
+androidxActivity = "1.13.0"
+androidxLifecycle = "2.10.0"
 androidxNavigation = "2.9.7"
-androidxDatastore = "1.1.7"
+androidxDatastore = "1.3.0"
 
 # Kotlinx
-kotlinxCoroutines = "1.10.2"
-kotlinxSerialization = "1.10.0"
+kotlinxCoroutines = "1.11.0"
+kotlinxSerialization = "1.13.0"
 
 # DI
 # Metro is a Kotlin compiler plugin, so no KSP is needed anywhere in the build.
-metro = "1.4.2"
+metro = "1.6.1"
 
 # Database
-sqldelight = "2.1.0"
+sqldelight = "2.4.1"
 
 # Logging
 timber = "5.0.1"
 
 # Code Quality
 detekt = "1.23.8"
-spotless = "7.0.4"
-ktlint = "1.7.1"
+spotless = "8.12.0"
+ktlint = "1.8.0"
 
 # Testing
 junit = "4.13.2"
-junit5 = "5.13.4"
-kotest = "5.9.1"
-mockk = "1.14.9"
-truth = "1.4.4"
+junit5 = "6.1.3"
+kotest = "6.2.7"
+mockk = "1.14.13"
+truth = "1.4.5"
 turbine = "1.2.1"
-kotlinxCoroutinesTest = "1.10.2"
+kotlinxCoroutinesTest = "1.11.0"
 
 # Material3
 material3 = "1.4.0"
