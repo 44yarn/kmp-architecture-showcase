@@ -189,7 +189,7 @@ Dependency direction: `app/iosApp -> feature -> core` (unidirectional).
 |----------|---------|
 | Language | Kotlin 2.4 / Swift 5.9 |
 | UI | Jetpack Compose (Android) / SwiftUI (iOS) |
-| DI | Metro 1.4.2 (KMP unified, compile-time graph) |
+| DI | Metro 1.6.1 (KMP unified, compile-time graph) |
 | Navigation | Navigation Compose (Android) / NavigationStack (iOS) |
 | Async | Kotlin Coroutines + Flow / SKIE AsyncSequence |
 | Storage | Preferences DataStore (KMP) |

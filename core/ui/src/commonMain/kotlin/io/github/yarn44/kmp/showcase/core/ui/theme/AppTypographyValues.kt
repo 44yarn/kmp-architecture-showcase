@@ -11,8 +11,9 @@ package io.github.yarn44.kmp.showcase.core.ui.theme
  * `fontSize` / `lineHeight` are in sp (Android) / pt (iOS).
  * `letterSpacing` is nullable, so it cannot be declared as `const`
  * (`null` maps to Compose's `TextUnit.Unspecified`).
+ *
+ * Shared properties of each font style object.
  */
-/** Shared properties of each font style object. */
 interface TypographyEntry {
     val fontSize: Float
     val lineHeight: Float

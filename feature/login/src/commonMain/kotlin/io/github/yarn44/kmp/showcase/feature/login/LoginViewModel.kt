@@ -117,6 +117,7 @@ class LoginViewModel(
         val message = when (throwable) {
             // Known error type -> pick a localized resource.
             is AuthException -> AdaptiveString(Res.string.login_invalid_credentials)
+
             // Unknown error -> fall back to a plain literal.
             // (In a real project this could also come from a server
             // response body, e.g. an error_message field.)
