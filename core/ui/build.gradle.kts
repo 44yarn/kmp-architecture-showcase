@@ -4,8 +4,10 @@ plugins {
     id("showcase.primitive.unit-test")
 }
 
-android {
-    namespace = "io.github.yarn44.kmp.showcase.core.ui"
+kotlin {
+    android {
+        namespace = "io.github.yarn44.kmp.showcase.core.ui"
+    }
 }
 
 kotlin {

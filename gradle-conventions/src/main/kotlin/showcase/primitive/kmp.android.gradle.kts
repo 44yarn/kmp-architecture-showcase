@@ -1,31 +1,37 @@
 package showcase.primitive
 
-import com.android.build.gradle.LibraryExtension
+import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import showcase.config.AndroidConfig
 import showcase.util.libs
 import showcase.util.library
-import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
-import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
+// AGP 9 does not support `org.jetbrains.kotlin.multiplatform` + `com.android.library`.
+// KMP library modules use the Android-KMP library plugin and configure the
+// Android target through `kotlin { android { ... } }`.
 plugins {
     id("org.jetbrains.kotlin.multiplatform")
-    id("com.android.library")
+    id("com.android.kotlin.multiplatform.library")
 }
 
-// KMP Android target configuration.
 extensions.configure<KotlinMultiplatformExtension> {
-    androidTarget {
-        compilations.all {
-            compileTaskProvider.configure {
-                compilerOptions {
-                    freeCompilerArgs.addAll(
-                        listOf(
-                            "-opt-in=kotlin.RequiresOptIn",
-                            "-opt-in=kotlinx.coroutines.ExperimentalCoroutinesApi",
-                        ),
-                    )
-                }
+    // The namespace is set by each module (`kotlin { android { namespace = ... } }`).
+    android {
+        compileSdk {
+            version = release(AndroidConfig.compileSdk) {
+                minorApiLevel = AndroidConfig.compileSdkMinor
             }
+        }
+        minSdk = AndroidConfig.minSdk
+
+        // Unit tests are opt-in with the new plugin.
+        withHostTest {}
+
+        compilerOptions {
+            jvmTarget.set(AndroidConfig.jvmTarget)
+            freeCompilerArgs.addAll(
+                "-opt-in=kotlin.RequiresOptIn",
+                "-opt-in=kotlinx.coroutines.ExperimentalCoroutinesApi",
+            )
         }
     }
 
@@ -36,30 +42,5 @@ extensions.configure<KotlinMultiplatformExtension> {
                 implementation(libs.library("lifecycleRuntimeKtx"))
             }
         }
-    }
-}
-
-// Android Library configuration.
-extensions.configure<LibraryExtension> {
-    namespace = "io.github.yarn44.kmp.showcase.${project.name.replace("-", ".")}"
-    compileSdk = AndroidConfig.compileSdk
-
-    defaultConfig {
-        minSdk = AndroidConfig.minSdk
-    }
-
-    buildFeatures {
-        buildConfig = true
-    }
-
-    compileOptions {
-        sourceCompatibility = AndroidConfig.javaVersion
-        targetCompatibility = AndroidConfig.javaVersion
-    }
-}
-
-tasks.withType<KotlinCompile>().configureEach {
-    compilerOptions {
-        jvmTarget.set(AndroidConfig.jvmTarget)
     }
 }

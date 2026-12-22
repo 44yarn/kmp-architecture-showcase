@@ -18,14 +18,13 @@ dependencies {
 
     // Gradle Plugin Marker Artifacts for precompiled script plugins
     val kotlinVersion = libs.versions.kotlin.get()
-    implementation("org.jetbrains.kotlin.android:org.jetbrains.kotlin.android.gradle.plugin:$kotlinVersion")
     implementation("org.jetbrains.kotlin.multiplatform:org.jetbrains.kotlin.multiplatform.gradle.plugin:$kotlinVersion")
     implementation("org.jetbrains.kotlin.plugin.serialization:org.jetbrains.kotlin.plugin.serialization.gradle.plugin:$kotlinVersion")
     implementation("org.jetbrains.kotlin.plugin.compose:org.jetbrains.kotlin.plugin.compose.gradle.plugin:$kotlinVersion")
 
     val agpVersion = libs.versions.agp.get()
     implementation("com.android.application:com.android.application.gradle.plugin:$agpVersion")
-    implementation("com.android.library:com.android.library.gradle.plugin:$agpVersion")
+    implementation("com.android.kotlin.multiplatform.library:com.android.kotlin.multiplatform.library.gradle.plugin:$agpVersion")
 
     val detektVersion = libs.versions.detekt.get()
     implementation("io.gitlab.arturbosch.detekt:io.gitlab.arturbosch.detekt.gradle.plugin:$detektVersion")

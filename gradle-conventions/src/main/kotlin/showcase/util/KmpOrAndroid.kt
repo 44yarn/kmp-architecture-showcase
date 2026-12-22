@@ -39,11 +39,6 @@ fun Project.configureKmpOrAndroid(
     }
 
     if (androidOnly != null) {
-        pluginManager.withPlugin("com.android.library") {
-            if (!pluginManager.hasPlugin("org.jetbrains.kotlin.multiplatform")) {
-                dependencies { androidOnly(this@configureKmpOrAndroid) }
-            }
-        }
         pluginManager.withPlugin("com.android.application") {
             if (!pluginManager.hasPlugin("org.jetbrains.kotlin.multiplatform")) {
                 dependencies { androidOnly(this@configureKmpOrAndroid) }

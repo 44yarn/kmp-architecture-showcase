@@ -6,8 +6,10 @@ plugins {
     id("showcase.primitive.unit-test")
 }
 
-android {
-    namespace = "io.github.yarn44.kmp.showcase.core.foundation"
+kotlin {
+    android {
+        namespace = "io.github.yarn44.kmp.showcase.core.foundation"
+    }
 }
 
 kotlin {

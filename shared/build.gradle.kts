@@ -2,7 +2,7 @@ import org.jetbrains.kotlin.gradle.plugin.mpp.apple.XCFramework
 
 plugins {
     id("org.jetbrains.kotlin.multiplatform")
-    id("com.android.library")
+    id("com.android.kotlin.multiplatform.library")
     id("dev.zacsweers.metro")
     id("showcase.primitive.kmp.android")
     id("showcase.primitive.kmp.skie")
@@ -10,8 +10,10 @@ plugins {
     id("showcase.primitive.detekt")
 }
 
-android {
-    namespace = "io.github.yarn44.kmp.showcase.shared"
+kotlin {
+    android {
+        namespace = "io.github.yarn44.kmp.showcase.shared"
+    }
 }
 
 kotlin {

@@ -4,7 +4,9 @@ import org.gradle.api.JavaVersion
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 object AndroidConfig {
-    const val compileSdk = 36
+    // Latest AndroidX / Compose Multiplatform 1.13 requires API 37.1.
+    const val compileSdk = 37
+    const val compileSdkMinor = 1
     const val minSdk = 31
     const val targetSdk = 36
     const val versionCode = 1

@@ -1,21 +1,19 @@
 package showcase.convention
 
-import com.android.build.gradle.internal.dsl.BaseAppModuleExtension
+import com.android.build.api.dsl.ApplicationExtension
 import showcase.config.AndroidConfig
 import showcase.util.addFeatureModuleDependencies
 
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
     id("showcase.primitive.android-config")
     id("showcase.primitive.spotless")
     id("showcase.primitive.detekt")
 }
 
 pluginManager.withPlugin("com.android.application") {
-    extensions.getByType(BaseAppModuleExtension::class.java).apply {
+    extensions.configure<ApplicationExtension> {
         namespace = AndroidConfig.applicationId
-        compileSdk = AndroidConfig.compileSdk
 
         defaultConfig {
             applicationId = AndroidConfig.applicationId
@@ -30,9 +28,9 @@ pluginManager.withPlugin("com.android.application") {
             }
             release {
                 isMinifyEnabled = true
+                // AGP 9 fails on a missing proguard file; app/proguard-rules.pro never existed.
                 proguardFiles(
                     getDefaultProguardFile("proguard-android-optimize.txt"),
-                    "proguard-rules.pro",
                 )
             }
         }
