@@ -3,8 +3,15 @@ plugins {
     id("dev.zacsweers.metro")
 }
 
-android {
-    namespace = "io.github.yarn44.kmp.showcase.feature.login"
+kotlin {
+    android {
+        namespace = "io.github.yarn44.kmp.showcase.feature.login"
+        // The Android-KMP library plugin disables Android resources by default.
+        // Compose Multiplatform resources need them to be packaged into the APK.
+        androidResources {
+            enable = true
+        }
+    }
 }
 
 // Compose Multiplatform Resources: generate a typed `Res` class for the

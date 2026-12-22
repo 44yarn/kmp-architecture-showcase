@@ -1,24 +1,24 @@
 package showcase.primitive
 
-import com.android.build.gradle.AppExtension
-import com.android.build.gradle.BaseExtension
-import com.android.build.gradle.LibraryExtension
-import showcase.config.AndroidConfig
+import com.android.build.api.dsl.ApplicationExtension
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
+import showcase.config.AndroidConfig
 
 /**
- * Primitive plugin that applies the baseline Android configuration:
+ * Primitive plugin that applies the baseline Android application configuration:
  * `compileSdk`, `minSdk`, `targetSdk`, and Java/Kotlin JVM settings.
  */
-fun configureAndroid(extension: BaseExtension) {
-    extension.apply {
-        compileSdkVersion(AndroidConfig.compileSdk)
+pluginManager.withPlugin("com.android.application") {
+    extensions.configure<ApplicationExtension> {
+        compileSdk {
+            version = release(AndroidConfig.compileSdk) {
+                minorApiLevel = AndroidConfig.compileSdkMinor
+            }
+        }
 
         defaultConfig {
             minSdk = AndroidConfig.minSdk
-            if (extension is AppExtension) {
-                targetSdkVersion(AndroidConfig.targetSdk)
-            }
+            targetSdk = AndroidConfig.targetSdk
             testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         }
 
@@ -27,13 +27,6 @@ fun configureAndroid(extension: BaseExtension) {
             targetCompatibility = AndroidConfig.javaVersion
         }
     }
-}
-
-pluginManager.withPlugin("com.android.application") {
-    configureAndroid(extensions.getByType(AppExtension::class.java))
-}
-pluginManager.withPlugin("com.android.library") {
-    configureAndroid(extensions.getByType(LibraryExtension::class.java))
 }
 
 tasks.withType<KotlinCompile>().configureEach {

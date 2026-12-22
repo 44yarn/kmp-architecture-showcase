@@ -193,7 +193,7 @@ Dependency direction: `app/iosApp -> feature -> core` (unidirectional).
 | Navigation | Navigation Compose (Android) / NavigationStack (iOS) |
 | Async | Kotlin Coroutines + Flow / SKIE AsyncSequence |
 | Storage | Preferences DataStore (KMP) |
-| Build | AGP 8.13, Convention Plugins, XcodeGen |
+| Build | AGP 9.5, Convention Plugins, XcodeGen |
 | Code Quality | Spotless, detekt, SwiftFormat, SwiftLint |
 
 ## Requirements

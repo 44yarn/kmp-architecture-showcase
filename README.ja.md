@@ -192,7 +192,7 @@ iosApp                   iOS アプリ（SwiftUI + XcodeGen）
 | Navigation | Navigation Compose (Android) / NavigationStack (iOS) |
 | 非同期 | Kotlin Coroutines + Flow / SKIE AsyncSequence |
 | データ保存 | Preferences DataStore (KMP) |
-| ビルド | AGP 8.13、Convention Plugins、XcodeGen |
+| ビルド | AGP 9.5、Convention Plugins、XcodeGen |
 | コード品質 | Spotless、detekt、SwiftFormat、SwiftLint |
 
 ## 動作要件

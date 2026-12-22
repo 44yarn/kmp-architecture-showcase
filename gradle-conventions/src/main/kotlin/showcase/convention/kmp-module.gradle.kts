@@ -5,7 +5,6 @@ import showcase.util.library
 
 plugins {
     id("org.jetbrains.kotlin.multiplatform")
-    id("com.android.library")
     id("showcase.primitive.kmp.android")
     id("showcase.primitive.kmp.ios")
     id("showcase.primitive.spotless")

@@ -3,8 +3,10 @@ plugins {
     id("dev.zacsweers.metro")
 }
 
-android {
-    namespace = "io.github.yarn44.kmp.showcase.feature.info"
+kotlin {
+    android {
+        namespace = "io.github.yarn44.kmp.showcase.feature.info"
+    }
 }
 
 kotlin {

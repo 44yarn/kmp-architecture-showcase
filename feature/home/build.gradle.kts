@@ -3,6 +3,8 @@ plugins {
     id("dev.zacsweers.metro")
 }
 
-android {
-    namespace = "io.github.yarn44.kmp.showcase.feature.home"
+kotlin {
+    android {
+        namespace = "io.github.yarn44.kmp.showcase.feature.home"
+    }
 }

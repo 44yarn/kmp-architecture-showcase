@@ -1,6 +1,5 @@
 package showcase.primitive
 
-import com.android.build.gradle.LibraryExtension
 import showcase.util.libs
 import showcase.util.library
 import showcase.util.version
@@ -33,12 +32,5 @@ extensions.configure<KotlinMultiplatformExtension> {
             implementation(libs.library("lifecycleViewmodelCompose"))
             implementation(libs.library("activityCompose"))
         }
-    }
-}
-
-// Android Compose configuration.
-extensions.findByType(LibraryExtension::class.java)?.apply {
-    buildFeatures {
-        compose = true
     }
 }
