@@ -255,6 +255,13 @@ Kotlin の shared module（`:shared`）は **XCFramework** を生成し、
 - **XCFramework が見つからない**
   リポジトリルートで `./gradlew :shared:assembleShowcaseKitDebugXCFramework`
   を実行すれば再生成される
+- **`xcodebuild -destination 'generic/platform=iOS Simulator'` が SKIE 生成の
+  Swift（`SkieKotlinStateFlow`, `AsyncSequence`）で失敗する**
+  generic なシミュレータ destination は x86_64 を含む全シミュレータ
+  アーキテクチャをビルドするが、`ShowcaseKit` に x86_64 の slice は無い（上記）。
+  `ARCHS=arm64` を付けるか、`script/preflight.sh` と同様に
+  `-destination 'platform=iOS Simulator,name=<端末名>'` のような具体的な
+  シミュレータを指定する
 
 ## ビルド
 
