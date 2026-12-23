@@ -258,6 +258,13 @@ After editing it, regenerate with `cd iosApp && xcodegen generate`.
 - **The XCFramework is missing.**
   Run `./gradlew :shared:assembleShowcaseKitDebugXCFramework` from the
   repository root to rebuild it.
+- **`xcodebuild -destination 'generic/platform=iOS Simulator'` fails in
+  SKIE-generated Swift (`SkieKotlinStateFlow`, `AsyncSequence`)**
+  A generic simulator destination builds every simulator architecture,
+  including x86_64, and `ShowcaseKit` has no x86_64 slice (see above).
+  Add `ARCHS=arm64`, or pass a concrete simulator such as
+  `-destination 'platform=iOS Simulator,name=<device>'` (as
+  `script/preflight.sh` does).
 
 ## Build
 
